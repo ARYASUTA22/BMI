@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil BMI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>HASIL BMI ANDA</h1>
+      </header>
+
+      <section id="result-display" class="result-section"></section>
+
+      <section style="margin-top: 30px">
+        <a href="index.html" class="action-button">Kembali</a>
+      </section>
+    </main>
+
+    <script>
+      window.onload = function () {
+        const resultDisplay = document.getElementById("result-display");
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const height = parseFloat(urlParams.get("height"));
+        const weight = parseFloat(urlParams.get("weight"));
+        const unit = urlParams.get("unit");
+
+        if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+          resultDisplay.innerHTML =
+            '<p style="color: red;">Data tidak valid. Silakan kembali dan masukkan angka yang benar.</p>';
+          return;
+        }
+
+        let bmi;
+        if (unit === "metric") {
+          const heightInMeters = height / 100;
+          bmi = weight / (heightInMeters * heightInMeters);
+        } else {
+          // Imperial
+          bmi = (weight / (height * height)) * 703;
+        }
+
+        let category = "";
+        if (bmi < 18.5) {
+          category = "Kekurangan berat badan";
+        } else if (bmi >= 18.5 && bmi < 24.9) {
+          category = "Berat badan normal";
+        } else if (bmi >= 25 && bmi < 29.9) {
+          category = "Kelebihan berat badan";
+        } else {
+          category = "Obesitas";
+        }
+
+        resultDisplay.innerHTML = `
+                <h2>BMI Anda: ${bmi.toFixed(2)}</h2>
+                <p>Kategori: <strong>${category}</strong></p>
+            `;
+      };
+    </script>
+  </body>
+</html>

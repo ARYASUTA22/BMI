@@ -1,0 +1,103 @@
+body {
+  font-family: "Patrick Hand", cursive;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f8ff; /* AliceBlue */
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 90%;
+  max-width: 600px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h1 {
+  color: #ff6347; /* Tomato */
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.description p {
+  font-size: 1.2em;
+  color: #555;
+  line-height: 1.6;
+}
+
+.calculator-form {
+  margin-top: 20px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.input-group label {
+  font-size: 1.2em;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.input-group input[type="number"] {
+  width: 80%;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.1em;
+  text-align: center;
+}
+
+.unit-selection {
+  margin-bottom: 20px;
+}
+
+.unit-selection label {
+  font-size: 1.2em;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.action-button {
+  background-color: #ff6347; /* Tomato */
+  color: white;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.5em;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.action-button:hover {
+  background-color: #ff4500; /* OrangeRed */
+}
+
+.result-section {
+  margin-top: 30px;
+}
+
+.result-section h2 {
+  color: #ff6347; /* Tomato */
+  font-size: 2em;
+}
+
+.result-section p {
+  font-size: 1.3em;
+  color: #333;
+}
